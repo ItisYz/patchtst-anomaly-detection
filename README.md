@@ -20,6 +20,8 @@
 2. **模拟生成数据集**：项目内置生成脚本，一键生成带人工异常的正弦时序数据，无需下载即可快速跑通全流程
 
 ## 目录结构
+## 目录结构
+```
 patchtst_anomaly/
 ├── data/                # 数据集存放目录
 ├── src/
@@ -34,22 +36,33 @@ patchtst_anomaly/
 ├── app.py               # Gradio 可视化交互界面
 ├── requirements.txt     # 项目依赖清单
 └── README.md
+```
+
 
 ## 环境配置
 
 ### 1. 创建 Conda 环境
 
+```
 conda create -n patchtst_anomaly python=3.10 -y
 conda activate patchtst_anomaly
+```
 
 ### 2. 安装 PyTorch（推荐清华镜像加速）
 
 GPU 版本（CUDA 12.1）：
+
+```
 pip install torch torchvision torchaudio --index-url https://mirrors.tuna.tsinghua.edu.cn/pytorch-wheels/cu121
+```
+
+无 GPU 可安装 CPU 版本：将链接后缀替换为 `cpu` 即可。
 
 ### 3. 安装项目依赖
 
+```
 pip install -r requirements.txt
+```
 
 ## 快速开始
 
@@ -57,17 +70,29 @@ pip install -r requirements.txt
 
 1. 生成带异常的模拟时序数据
 
+```
 python gen_data.py
+```
 
 2. 训练模型（自动计算判定阈值，保存权重与归一化参数）
 
+```
 python -m src.train
+```
 
 3. 启动可视化交互界面
 
+```
 python app.py
+```
 
 启动后浏览器访问 `http://127.0.0.1:7860` 即可使用。
+
+### 方式二：NAB 真实数据集
+
+1. 下载 `ec2_cpu_utilization_5f5533.csv`，放入 `data/` 目录
+2. 确认 `src/train.py` 中数据读取路径匹配
+3. 执行训练与启动界面，步骤同上
 
 ## 核心原理
 
