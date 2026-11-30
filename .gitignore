@@ -1,0 +1,14 @@
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+.idea/
+.vscode/
+
+# 数据集与模型权重（可按需保留）
+data/*.csv
+weights/*.pt
+
+# 日志与系统文件
+*.log
+.DS_Store
